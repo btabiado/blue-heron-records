@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Blue Heron Records</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.supabase.co; media-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; frame-ancestors 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.supabase.co; media-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 
@@ -348,6 +348,8 @@
       gap: 0.65rem;
     }
 
+    .chip[hidden] { display: none !important; }
+
     .chip {
       display: inline-flex;
       align-items: center;
@@ -545,6 +547,6 @@
     </div>
   </footer>
 
-  <script src="artist.js?v=2"></script>
+  <script src="artist.js?v=3"></script>
 </body>
 </html>
