@@ -49,6 +49,25 @@
   }
 
   /**
+   * A streaming/social chip URL: trimmed http(s) with a hostname.
+   * Blank strings, whitespace, and scheme-only values ("https://") are omitted
+   * so an empty or broken chip is never rendered.
+   */
+  function chipUrl(value) {
+    if (typeof value !== 'string') return '';
+    var url = value.trim();
+    if (!url) return '';
+    try {
+      var parsed = new URL(url);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+      if (!parsed.hostname) return '';
+      return url;
+    } catch (err) {
+      return '';
+    }
+  }
+
+  /**
    * Validate a photo value: allow http(s) URLs OR relative paths
    * (e.g. "images/foo.jpg") but reject anything with a scheme that
    * isn't http/https (data:, javascript:, etc.).
@@ -186,9 +205,9 @@
     var keys = Object.keys(LINK_LABELS);
     var chips = '';
     keys.forEach(function (key) {
-      var url = links[key];
-      if (!isHttpUrl(url)) return;
-      var label = LINK_LABELS[key] || key;
+      var url = chipUrl(links[key]);
+      var label = (LINK_LABELS[key] || '').trim();
+      if (!url || !label) return;
       var icon = LINK_ICONS[key] || '';
       chips +=
         '<a class="chip" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(label) + ' (opens in new tab)">' +
